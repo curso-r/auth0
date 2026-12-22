@@ -273,7 +273,7 @@ You can manage user access from the Users panel in Auth0. To create a user, clic
 
 You can also use many different OAuth providers like Google, Facebook, Github etc. To configure them, go to the *Connections* tab. 
 
-In the near future, our plan is to implement Auth0's API in R so that you can manage your app using R.
+We plan to support Auth0's Management API so that you can do all of this from R. See the [Roadmap](#roadmap).
 
 --------------------------------------------------------------------------------
 
@@ -423,20 +423,50 @@ If you're a security expert and liked the idea of this package, please consider 
 
 ## Roadmap
 
-### `{auth0}` 0.2.0
+Today you have to configure Auth0 by hand on its website. Our goal is to cover the whole [Auth0 Management API](https://auth0.com/docs/api/management/v2), so that applications, connections, users, roles and login pages can be managed from R. We intend to get there without breaking existing apps.
 
-- [✔] Remove the need for local and remote URLs in the `config_file`.
-- [✔] Solve bookmarking and URL parameters issue (Issue #22).
-- [✔] `shinyAppDirAuth0()` function to work as `shiny::shinyAppDir()` (Issue #21).
-- [✔] Support to `ui.R`/`server.R` apps.
+One manual step will remain: creating the Auth0 account and a first credential that gives R access to it.
 
-### `{auth0}` 0.3.0
+Versions and their contents may change. Progress is tracked in the [milestone](https://github.com/curso-r/auth0/milestone/4) and in issue [#111](https://github.com/curso-r/auth0/issues/111).
 
-- [ ] Implement `{auth0}` API functions to manage users and login options throusgh R.
-- [✔] Hex sticker.
+### `{auth0}` 0.4.0: reliable login
+
+- [ ] Automated tests.
+- [ ] Migrate from `{httr}` to `{httr2}`, keeping the current functions and configuration file.
+- [ ] Use a separate login state for each visitor, so that apps with more than one worker process work.
+- [ ] Fix login errors, logout and URL parameter bugs.
+
+### `{auth0}` 0.5.0: set up Auth0 from R
+
+- [ ] Authenticate with the Management API, with retries, rate limits and pagination.
+- [ ] A general request function that can call any endpoint.
+- [ ] Create and configure an application, and write `_auth0.yml`, with a single function.
+- [ ] Functions for applications, APIs, connections, users, roles, permissions and tenant settings.
+- [ ] Use authentication and the API without a Shiny app.
+
+### `{auth0}` 0.6.0: login experience
+
+- [ ] Optional login, for apps with public and private areas.
+- [ ] Choose where users go after logging out.
+- [ ] Quarto documents and dashboards that use `server: shiny`.
+- [ ] Functions for Actions, forms, branding, login page texts, e-mails and custom domains.
+
+### `{auth0}` 0.7.0: organizations and sessions
+
+- [ ] Functions for organizations, members, invitations, groups, sessions and refresh tokens.
+
+### `{auth0}` 0.8.0: security and monitoring
+
+- [ ] Functions for multi-factor authentication, attack protection, keys, logs and event streams.
+
+### `{auth0}` 1.0.0: full coverage
+
+- [ ] Functions for the remaining endpoints, including those Auth0 offers as early access.
+- [ ] Automatic check against Auth0's API description, to detect new endpoints.
+
+Rules and Hooks will not get their own functions, because Auth0 is retiring them in favor of Actions.
 
 --------------------------------------------------------------------------------
-
 ## Licence
 
 MIT

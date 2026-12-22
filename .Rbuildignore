@@ -21,3 +21,4 @@
 ^\.playwright-mcp$
 ^tmp_.*$
 ^auth0_logged_in\.png$
+^AGENTS\.md$

@@ -1,5 +1,5 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   examples/bookmark: examples/bookmark.html
@@ -10,7 +10,7 @@ articles:
   examples/ui-server-userinfo: examples/ui-server-userinfo.html
   examples/ui-server: examples/ui-server.html
   examples/userinfo: examples/userinfo.html
-last_built: 2026-04-13T17:23Z
+last_built: 2026-12-22T16:04Z
 urls:
   reference: https://curso-r.github.io/auth0/reference
   article: https://curso-r.github.io/auth0/articles
